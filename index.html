@@ -88,10 +88,162 @@
         </div>
     </section>
 
+    <!-- TESTIMONIALS SECTION -->
+    <section class="p-6 bg-white">
+    <h2 class="text-2xl font-bold mb-6 text-center">What Our Students Say</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Testimony 1 -->
+        <div class="p-5 border rounded shadow bg-gray-50">
+        <p class="italic">"Pymaster completely changed my career! I learned Python and Django step-by-step and got my first IT job in 4 months. The assignments and personal guidance helped me a lot."</p>
+        <p class="mt-3 font-semibold text-right">– Rahul S.</p>
+        </div>
+
+        <!-- Testimony 2 -->
+        <div class="p-5 border rounded shadow bg-gray-50">
+        <p class="italic">"The internship experience gave me real-time project exposure. The deadlines, reviews, and continuous support pushed me to become more confident. Highly recommended!"</p>
+        <p class="mt-3 font-semibold text-right">– Meena K.</p>
+        </div>
+
+        <!-- Testimony 3 -->
+        <div class="p-5 border rounded shadow bg-gray-50">
+        <p class="italic">"I took the Python Full Stack program. The syllabus was practical and industry-focused. With their mock interviews, I cleared my first interview easily."</p>
+        <p class="mt-3 font-semibold text-right">– Santhosh P.</p>
+        </div>
+
+    </div>
+
+    <!-- VIDEO TESTIMONY -->
+    <div class="mt-10">
+        <h3 class="text-xl font-semibold mb-4 text-center">Video Testimonial</h3>
+
+        <div class="flex justify-center">
+        <div class="w-full md:w-2/3 lg:w-1/2">
+            <iframe 
+            class="w-full h-64 md:h-80 rounded shadow"
+            src="https://www.youtube.com/embed/VIDEO_ID_HERE"
+            title="Student Testimonial Video"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+            </iframe>
+        </div>
+        </div>
+    </div>
+
+    </section>
+
+    <!-- CONTACT US (ENQUIRY) SECTION -->
+    <section class="p-6 bg-gray-100" id="enquiry">
+    <h2 class="text-2xl font-bold mb-4 text-center">Enquiry / Contact Us</h2>
+
+    <form id="enquiry-form" class="bg-white p-6 shadow rounded max-w-xl mx-auto">
+
+        <!-- Name -->
+        <label class="block font-semibold">Name *</label>
+        <input 
+        type="text" 
+        id="enq-name" 
+        class="p-2 border rounded w-full mb-3" 
+        placeholder="Your full name" 
+        >
+
+        <!-- Mobile -->
+        <label class="block font-semibold">Mobile *</label>
+        <input 
+        type="text" 
+        id="enq-mobile" 
+        class="p-2 border rounded w-full mb-3" 
+        placeholder="10-digit mobile number" 
+        required
+        >
+
+        <!-- Email -->
+        <label class="block font-semibold">Email *</label>
+        <input 
+        type="email" 
+        id="enq-email" 
+        class="p-2 border rounded w-full mb-3" 
+        placeholder="Your email address"
+        required
+        >
+
+        <!-- Message -->
+        <label class="block font-semibold">Message *</label>
+        <textarea 
+        id="enq-message" 
+        class="p-2 border rounded w-full mb-3" 
+        placeholder="What would you like to enquire?"
+        ></textarea>
+
+        <!-- Submit -->
+        <button 
+        type="submit"
+        class="bg-blue-600 text-white px-5 py-2 rounded hover:bg-blue-700"
+        >
+        Submit Enquiry
+        </button>
+
+        <div id="enq-response" class="mt-4 text-green-700 font-semibold"></div>
+
+    </form>
+    </section>
+
+
+
     <!-- Footer -->
     <footer class="text-center text-sm mt-16 py-6 bg-gray-900 text-white opacity-90">
         © 2025 Pymaster.in. All rights reserved.
     </footer>
+    <script>
+        $(document).ready(function () {
+
+        $("#enquiry-form").submit(function (e) {
+            e.preventDefault();
+
+            let name = $("#enq-name").val().trim();
+            let mobile = $("#enq-mobile").val().trim();
+            let email = $("#enq-email").val().trim();
+            let message = $("#enq-message").val().trim();
+
+            // Required fields: name + message
+            if (name === "" || message === "") {
+            alert("Name and Message are required.");
+            return;
+            }
+
+            // Either mobile OR email must be filled
+            if (mobile === "" && email === "") {
+            alert("Please enter either Mobile Number or Email.");
+            return;
+            }
+
+            // Validate mobile if entered
+            if (mobile !== "") {
+            let mobileRegex = /^[0-9]{10}$/;
+            if (!mobileRegex.test(mobile)) {
+                alert("Enter a valid 10-digit mobile number.");
+                return;
+            }
+            }
+
+            // Validate email if entered
+            if (email !== "") {
+            let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert("Enter a valid email address.");
+                return;
+            }
+            }
+
+            // Success message
+            $("#enq-response").html("Your enquiry has been submitted. We will contact you shortly!");
+        });
+
+        });
+    </script>
+
 
 </body>
 </html>
